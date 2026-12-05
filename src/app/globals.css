@@ -19,7 +19,21 @@
   --color-ink: #1d2420;
   --color-muted: #5d665f;
 
-  --font-sans: "Almarai", "Segoe UI", Tahoma, sans-serif;
+  /* The design uses Sakkal Majalla (a Windows font that cannot be served on the web);
+     Lateef is the closest web font: same naskh shapes and stacked letters. */
+  --font-sans: "Lateef", "Sakkal Majalla", "Traditional Arabic", serif;
+
+  /* Lateef draws small for its size, like Sakkal Majalla: one step up across the scale */
+  --text-xs: 0.9375rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.1875rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4rem;
 
   --radius-4xl: 2rem;
 }
@@ -29,7 +43,7 @@ html {
 }
 
 body {
-  background: var(--color-cream);
+  background: #fff;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -48,6 +62,20 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Gold title with the underline used for section headings in the design */
+.section-title {
+  display: inline-block;
+  border-bottom: 2px solid var(--color-gold-500);
+  padding: 0 1rem 0.35rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-gold-500);
+}
+
+/* Scroll-snap rows used by the sliders */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }

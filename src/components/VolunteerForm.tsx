@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { API_URL } from "@/lib/api";
 import { AVAILABILITY, GOVERNORATES, TSHIRT_SIZES, WORK_AREAS } from "@/lib/content";
-import ArrowButton from "./ArrowButton";
+import ArrowButton, { CircleArrow } from "./ArrowButton";
 
 /** Same fields as the volunteer form of the management system, minus the staff-only ones. */
 const EMPTY = {
@@ -71,9 +71,9 @@ function Field({ label, required, error, hint, children }: { label: string; requ
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="rounded-3xl border border-black/5 bg-white p-6 shadow-[0_20px_50px_-40px_rgba(20,51,33,0.5)] md:p-8">
+    <fieldset className="rounded-[20px] border border-black/10 bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.06)] md:p-8">
       <legend className="sr-only">{title}</legend>
-      <p className="mb-6 flex items-center gap-3 text-lg font-extrabold text-brand-900">
+      <p className="mb-6 flex items-center gap-3 text-2xl font-bold text-brand-900">
         <span className="h-6 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />{title}
       </p>
       <div className="grid gap-5 md:grid-cols-2">{children}</div>
@@ -123,7 +123,7 @@ export default function VolunteerForm() {
 
   if (state === "done") {
     return (
-      <div className="animate-rise rounded-3xl bg-white p-10 text-center shadow-[0_20px_50px_-35px_rgba(20,51,33,0.5)]">
+      <div className="animate-rise rounded-[20px] border border-black/10 bg-white p-10 text-center shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-brand-100 text-brand-800">
           <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
@@ -213,11 +213,9 @@ export default function VolunteerForm() {
 
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={state === "sending"}
-          className="inline-flex items-center gap-3 rounded-2xl bg-gold-500 py-3 ps-6 pe-3 text-base font-bold text-white shadow-lg shadow-gold-500/25 transition hover:bg-gold-600 disabled:opacity-60">
+          className="inline-flex h-14 min-w-52 items-center justify-between gap-6 rounded-2xl bg-gold-500 ps-6 pe-4 text-lg font-bold text-white transition hover:bg-gold-600 disabled:opacity-60">
           {state === "sending" ? "جارٍ الإرسال…" : "أرسل طلب التطوع"}
-          <span className="grid size-8 place-items-center rounded-full border border-white/40">
-            <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5l-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          </span>
+          <CircleArrow />
         </button>
         <p className="text-xs text-muted">بياناتك تصل لفريق الجمعية فقط ولا تُنشر.</p>
       </div>
