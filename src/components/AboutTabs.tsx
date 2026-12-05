@@ -1,34 +1,42 @@
 "use client";
 
-import { useState } from "react";
-import { ABOUT_TABS } from "@/lib/content";
+import { useState, type ReactNode } from "react";
+import ArrowButton from "./ArrowButton";
+import { ABOUT_TABS, ORG } from "@/lib/content";
 
-export default function AboutTabs() {
+/** The underlined tab row on white, then the green section showing the chosen tab beside the photo collage. */
+export default function AboutTabs({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(ABOUT_TABS[0].id);
   const tab = ABOUT_TABS.find((t) => t.id === active)!;
 
   return (
-    <div>
-      <div role="tablist" aria-label="عن الجمعية" className="mb-8 flex flex-wrap gap-2">
+    <>
+      <div role="tablist" aria-label="عن الجمعية" className="flex flex-wrap justify-center gap-x-14 gap-y-2 px-6 py-6">
         {ABOUT_TABS.map((t) => (
-          <button key={t.id} role="tab" type="button" aria-selected={t.id === active} onClick={() => setActive(t.id)}
-            className={`rounded-xl px-5 py-2.5 text-sm font-bold transition ${t.id === active ? "bg-gold-500 text-white" : "bg-white/10 text-white hover:bg-white/15"}`}>
+          <button key={t.id} role="tab" type="button" id={`tab-${t.id}`} aria-controls="about-panel" aria-selected={t.id === active}
+            onClick={() => setActive(t.id)}
+            className={`border-b-2 px-2 pb-1 text-[1.75rem] transition ${t.id === active ? "border-gold-500 font-bold text-gold-500" : "border-transparent text-ink hover:text-gold-600"}`}>
             {t.label}
           </button>
         ))}
       </div>
-      <div role="tabpanel" key={tab.id} className="animate-rise">
-        <p className="text-lg font-extrabold text-gold-400">{tab.label}</p>
-        <h2 className="mt-2 text-3xl font-extrabold leading-snug text-white md:text-4xl">{tab.title}</h2>
-        <ul className="mt-6 space-y-4 text-base leading-8 text-white/85">
-          {tab.body.map((p) => (
-            <li key={p} className="flex gap-3">
-              <span className="mt-3 size-2 shrink-0 rounded-full bg-gold-400" aria-hidden="true" />
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+
+      <section className="bg-brand-900 py-20 text-white">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-14 px-6 lg:grid-cols-[1.1fr_1fr]">
+          <div role="tabpanel" id="about-panel" aria-labelledby={`tab-${tab.id}`} key={tab.id} className="animate-rise">
+            <p className="text-4xl font-bold text-gold-500">{tab.label}</p>
+            <h2 className="mt-4 text-5xl font-bold leading-[1.45]">{tab.title}</h2>
+            <div className="mt-6 space-y-3 text-lg leading-[2.1] text-white/90">
+              {tab.body.map((p) => <p key={p}>{p}</p>)}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ArrowButton href="/volunteer">تطوّع معنا</ArrowButton>
+              <ArrowButton href={ORG.facebook} external>تواصل معنا</ArrowButton>
+            </div>
+          </div>
+          {children}
+        </div>
+      </section>
+    </>
   );
 }

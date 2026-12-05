@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
 
-/** Green title band at the top of inner pages. */
-export default function PageHero({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
+/** Full-width photo with a dark overlay and white text on the right, as at the top of the design's inner pages. */
+export default function PageHero({ title, image, children, action, className = "mt-12" }: {
+  title: string; image: string; children?: ReactNode; action?: ReactNode; className?: string;
+}) {
   return (
-    <section className="relative -mt-24 overflow-hidden bg-brand-900 pt-36 pb-16 text-white">
-      <div className="plus-field pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-40" aria-hidden="true" />
-      <div className="relative mx-auto max-w-6xl px-6">
-        {eyebrow && <p className="mb-3 text-lg font-extrabold text-gold-400">{eyebrow}</p>}
-        <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">{title}</h1>
-        {children && <div className="mt-5 max-w-3xl text-base leading-8 text-white/85">{children}</div>}
+    <section className={`relative isolate overflow-hidden text-white ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-l from-black/70 via-black/55 to-black/35" aria-hidden="true" />
+      <div className="mx-auto flex min-h-[32rem] max-w-[80rem] flex-col justify-center px-6 py-20 md:min-h-[40rem]">
+        <h1 className="text-5xl font-bold leading-tight">{title}</h1>
+        {children && <div className="mt-6 max-w-[78rem] text-2xl font-bold leading-[2.2] md:text-[1.75rem]">{children}</div>}
+        {action && <div className="mt-6 flex justify-start">{action}</div>}
       </div>
     </section>
   );
