@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* Brand identity taken from the design: deep green, warm gold, soft cream. */
+@theme {
+  --color-brand-950: #0f2416;
+  --color-brand-900: #143321;
+  --color-brand-800: #1d4229;
+  --color-brand-700: #275536;
+  --color-brand-600: #336b45;
+  --color-brand-100: #e5efe7;
+  --color-brand-50: #f2f7f3;
+
+  --color-gold-600: #c0861f;
+  --color-gold-500: #da9c2f;
+  --color-gold-400: #e5b257;
+  --color-gold-100: #f8edd3;
+
+  --color-cream: #fbfaf6;
+  --color-ink: #1d2420;
+  --color-muted: #5d665f;
+
+  --font-sans: "Almarai", "Segoe UI", Tahoma, sans-serif;
+
+  --radius-4xl: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Decorative "+" grid used around sections in the design */
+.plus-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 10v10M10 15h10' stroke='%23ffffff' stroke-opacity='.55' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+.plus-field-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M15 10v10M10 15h10' stroke='%23143321' stroke-opacity='.22' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-rise { animation: none; }
+}
