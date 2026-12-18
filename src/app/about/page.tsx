@@ -16,7 +16,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageHero title="من نحن؟" image="/design/about-hero.jpg"
+      <PageHero title="من نحن؟" image="/design/about-village-path.jpg" position="center 92%"
         action={<ArrowButton href="/volunteer" arrow={false}>تطوّع معنا</ArrowButton>}>
         <p>{ORG.registration}</p>
         {ABOUT_PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}

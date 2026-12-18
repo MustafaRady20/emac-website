@@ -3,6 +3,7 @@ import Link from "next/link";
 import ArrowButton from "@/components/ArrowButton";
 import CaravanCard from "@/components/CaravanCard";
 import PageHero from "@/components/PageHero";
+import Reveal from "@/components/Reveal";
 import SectionTitle from "@/components/SectionTitle";
 import { getCaravans } from "@/lib/api";
 import { CARAVANS_INTRO } from "@/lib/content";
@@ -37,12 +38,12 @@ export default async function CaravansPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHero title={CARAVANS_INTRO.title} image="/design/caravans-hero.jpg"
+      <PageHero title={CARAVANS_INTRO.title} image="/design/caravans-village-road.jpg" position="center 60%"
         action={<ArrowButton href="/volunteer" arrow={false}>تطوّع معنا</ArrowButton>}>
         <p>{CARAVANS_INTRO.body}</p>
       </PageHero>
 
-      <section className="mx-auto max-w-[85rem] px-6 py-10">
+      <section className="mx-auto max-w-[85rem] px-6 py-16">
         <div className="relative flex min-h-14 items-center justify-center">
           <SectionTitle>قوافلنا</SectionTitle>
           {totalPages > 1 && (
@@ -53,14 +54,14 @@ export default async function CaravansPage({ searchParams }: { searchParams: Pro
           )}
         </div>
 
-        <div className="mt-8">
+        <div className="mt-12">
           {list === null ? (
             <p className="rounded-[20px] border border-black/10 p-10 text-center text-xl text-muted">تعذر تحميل القوافل الآن، حاول مرة أخرى بعد قليل.</p>
           ) : caravans.length === 0 ? (
             <p className="rounded-[20px] border border-black/10 p-10 text-center text-xl text-muted">قريباً ننشر هنا صور وفيديوهات قوافلنا.</p>
           ) : (
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {caravans.map((c) => <CaravanCard key={c._id} c={c} />)}
+            <div className="grid justify-center gap-8 sm:grid-cols-[repeat(auto-fit,minmax(20rem,26rem))]">
+              {caravans.map((c, i) => <Reveal key={c._id} delay={(i % 3) * 90}><CaravanCard c={c} /></Reveal>)}
             </div>
           )}
         </div>
