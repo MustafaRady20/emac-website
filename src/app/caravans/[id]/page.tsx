@@ -68,7 +68,7 @@ export default async function CaravanPage({ params }: Props) {
         </div>
       </section>
 
-      <PageHero title={JOIN_US.title} image="/design/volunteer-banner.jpg" className="mt-0"
+      <PageHero title={JOIN_US.title} image="/design/join-palm-path.jpg" position="center 78%" className="mt-0"
         action={<ArrowButton href="/volunteer" arrow={false}>تقدّم كمتطوّع</ArrowButton>}>
         <p>{JOIN_US.body}</p>
       </PageHero>

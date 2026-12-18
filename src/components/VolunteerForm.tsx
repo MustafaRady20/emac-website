@@ -54,17 +54,17 @@ function payload(f: Form) {
 }
 
 const inputCls = (err?: string) =>
-  `w-full rounded-2xl border bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-black/30 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10 ${err ? "border-red-400" : "border-black/10"}`;
+  `h-14 w-full rounded-2xl border bg-cream px-4 text-lg text-ink outline-none transition placeholder:text-black/35 hover:border-black/25 focus:border-brand-600 focus:bg-white focus:ring-4 focus:ring-brand-600/10 focus-visible:outline-none ${err ? "border-red-400 bg-red-50/40" : "border-black/10"}`;
 
 function Field({ label, required, error, hint, children }: { label: string; required?: boolean; error?: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-bold text-brand-900">
+      <span className="mb-2 block text-lg font-bold text-brand-900">
         {label} {required && <span className="text-gold-600">*</span>}
       </span>
       {children}
-      {error ? <span className="mt-1 block text-xs font-bold text-red-600">{error}</span>
-        : hint ? <span className="mt-1 block text-xs text-muted">{hint}</span> : null}
+      {error ? <span className="mt-1.5 block text-base font-bold text-red-600">{error}</span>
+        : hint ? <span className="mt-1.5 block text-base text-muted">{hint}</span> : null}
     </label>
   );
 }
@@ -73,7 +73,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="rounded-[20px] border border-black/10 bg-white p-6 shadow-[0_4px_14px_rgba(0,0,0,0.06)] md:p-8">
       <legend className="sr-only">{title}</legend>
-      <p className="mb-6 flex items-center gap-3 text-2xl font-bold text-brand-900">
+      <p className="mb-7 flex items-center gap-3 text-[1.75rem] font-bold text-brand-900">
         <span className="h-6 w-1.5 rounded-full bg-gold-500" aria-hidden="true" />{title}
       </p>
       <div className="grid gap-5 md:grid-cols-2">{children}</div>
@@ -127,8 +127,8 @@ export default function VolunteerForm() {
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-brand-100 text-brand-800">
           <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
-        <h2 className="mt-5 text-2xl font-extrabold text-brand-900">شكراً لك، وصلنا طلبك!</h2>
-        <p className="mx-auto mt-3 max-w-md leading-8 text-muted">طلبك الآن قيد المراجعة، وسيتواصل معك فريق المتطوعين على رقم الموبايل الذي كتبته في أقرب وقت.</p>
+        <h2 className="mt-5 text-4xl font-bold text-brand-900">شكراً لك، وصلنا طلبك!</h2>
+        <p className="mx-auto mt-3 max-w-md text-xl leading-9 text-muted">طلبك الآن قيد المراجعة، وسيتواصل معك فريق المتطوعين على رقم الموبايل الذي كتبته في أقرب وقت.</p>
         <div className="mt-8 flex justify-center"><ArrowButton href="/caravans" variant="green">شاهد قوافلنا</ArrowButton></div>
       </div>
     );
@@ -208,7 +208,7 @@ export default function VolunteerForm() {
       </div>
 
       {serverError && (
-        <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-bold text-red-700">{serverError}</p>
+        <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 px-5 py-3 text-lg font-bold text-red-700">{serverError}</p>
       )}
 
       <div className="flex flex-wrap items-center gap-4">
@@ -217,7 +217,7 @@ export default function VolunteerForm() {
           {state === "sending" ? "جارٍ الإرسال…" : "أرسل طلب التطوع"}
           <CircleArrow />
         </button>
-        <p className="text-xs text-muted">بياناتك تصل لفريق الجمعية فقط ولا تُنشر.</p>
+        <p className="flex items-center gap-2 text-base text-muted"><svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>بياناتك تصل لفريق الجمعية فقط ولا تُنشر.</p>
       </div>
     </form>
   );

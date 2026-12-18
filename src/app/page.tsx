@@ -1,6 +1,8 @@
 import ArrowButton from "@/components/ArrowButton";
 import Collage from "@/components/Collage";
 import HarvestCarousel, { type HarvestItem } from "@/components/HarvestCarousel";
+import Reveal from "@/components/Reveal";
+import Services from "@/components/Services";
 import StatsBand from "@/components/StatsBand";
 import StoriesSlider, { type Story } from "@/components/StoriesSlider";
 import { getCaravan, getCaravans, getStats, mediaUrl, type PublicMedia } from "@/lib/api";
@@ -88,7 +90,7 @@ export default async function HomePage() {
       <section className="mx-auto grid max-w-[80rem] items-center gap-14 px-6 pt-14 pb-16 lg:grid-cols-[1fr_1fr] lg:gap-20">
         <div className="animate-rise lg:order-last">
           <h1 className="text-5xl font-bold leading-[1.35] text-gold-500 md:text-6xl">{ORG.name}</h1>
-          <div className="mt-8 space-y-1 text-lg leading-9 text-ink/80">
+          <div className="mt-8 space-y-2 text-xl leading-10 text-ink/80">
             <p>{ORG.registration}</p>
             {ABOUT_PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}
           </div>
@@ -102,40 +104,43 @@ export default async function HomePage() {
       </section>
 
       {/* Green identity section */}
-      <section className="bg-brand-900 py-20 text-white">
-        <div className="mx-auto grid max-w-[80rem] items-center gap-14 px-6 lg:grid-cols-[1.1fr_1fr]">
-          <div>
+      <section className="bg-brand-glow py-24 text-white">
+        <div className="mx-auto grid max-w-[80rem] items-center gap-14 px-6 lg:grid-cols-[1.35fr_1fr]">
+          <Reveal>
             <p className="text-4xl font-bold text-gold-500">{ORG.tagline}</p>
-            <h2 className="mt-4 text-5xl font-bold leading-[1.45]">{ORG.name}</h2>
-            <div className="mt-6 text-lg leading-[2.25] text-white/90">
-              <p>{ORG.registration}</p>
-              {ABOUT_PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}
-            </div>
+            <h2 className="mt-4 text-5xl font-bold leading-[1.45]">{HOME.servicesTitle}</h2>
+            <p className="mt-4 max-w-2xl text-xl leading-10 text-white/80">{HOME.servicesBody}</p>
+            <div className="mt-10"><Services /></div>
             <div className="mt-10 flex flex-wrap gap-4">
               <ArrowButton href="/volunteer">تطوّع معنا</ArrowButton>
-              <ArrowButton href={ORG.facebook} external>تواصل معنا</ArrowButton>
+              <ArrowButton href={ORG.facebook} external variant="outline-light">تواصل معنا</ArrowButton>
             </div>
-          </div>
-          <Collage images={collage} />
+          </Reveal>
+          <Reveal delay={150} className="max-lg:hidden"><Collage images={collage} /></Reveal>
         </div>
       </section>
 
       {/* Stories */}
       <section className="mx-auto max-w-[80rem] px-6 py-20">
-        <h2 className="text-center text-6xl font-bold text-gold-500">{HOME.storiesTitle}</h2>
-        <p className="mx-auto mt-14 max-w-6xl text-center text-[1.75rem] leading-[2.1] text-brand-900">{HOME.storiesQuote}</p>
-        <div className="mt-16"><StoriesSlider stories={stories} /></div>
+        <Reveal>
+          <h2 className="text-center text-6xl font-bold text-gold-500">{HOME.storiesTitle}</h2>
+          <blockquote className="relative mx-auto mt-14 max-w-5xl text-center text-[1.75rem] leading-[2.1] text-brand-900">
+            <span className="absolute -top-10 right-0 text-8xl leading-none text-gold-500/25 max-md:hidden" aria-hidden="true">”</span>
+            {HOME.storiesQuote}
+          </blockquote>
+        </Reveal>
+        <Reveal className="mt-16"><StoriesSlider stories={stories} /></Reveal>
       </section>
 
       {/* Harvest */}
-      <section className="bg-brand-900 py-20 text-white">
+      <section className="bg-brand-glow py-20 text-white">
         <div className="mx-auto grid max-w-[80rem] items-center gap-12 px-6 lg:grid-cols-[2fr_1fr]">
-          <div className="lg:order-last">
+          <Reveal className="lg:order-last">
             <h2 className="text-5xl font-bold">{HOME.harvestTitle}</h2>
             <p className="mt-8 text-xl leading-10 text-white/90">{HOME.harvestBody}</p>
             <div className="mt-8"><ArrowButton href="/caravans">شاهد قوافلنا</ArrowButton></div>
-          </div>
-          <HarvestCarousel items={harvest} />
+          </Reveal>
+          <Reveal delay={120}><HarvestCarousel items={harvest} /></Reveal>
         </div>
       </section>
     </>

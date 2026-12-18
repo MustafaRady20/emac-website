@@ -15,12 +15,31 @@ export const ORG = {
 
 /** Section texts written in the design. */
 export const HOME = {
+  servicesTitle: "ما نقدّمه للأسر",
+  servicesBody: "نصل إلى كل أسرة بعد دراسة حالتها ميدانياً، ونقدّم لها ما تحتاجه فعلاً… بكرامة ودون أي مقابل.",
   storiesTitle: "أخبار تُلهمك",
   storiesQuote:
     "كل تبرع تقدمه قد يكون طوق نجاة لأسرة غارقة في الحاجة، يبدّل خوفهم أمانًا، وعوزهم كرامة، ودموعهم ابتسامة… فبيدك أن تترك أثرًا لا يزول، وتكون سببًا في أن يعيشوا يومًا جديدًا مليئًا بالأمل",
   harvestTitle: "حصاد عطائكم",
   harvestBody: "هذه بعض من ثمار عطائكم… مشاريع أُنجزت، بيوت رُممت، أسر كُفلت، وأحلام عادت تنبض بالحياة بفضل دعمكم",
 };
+
+/** What the association offers, shown as a grid on the home page. `icon` is a key of SERVICE_ICONS. */
+export const SERVICES = [
+  { icon: "basket", title: "سلال غذائية", body: "شنط غذائية ولحوم توزَّع على الأسر بعد دراسة حالتها." },
+  { icon: "home", title: "أجهزة وأثاث", body: "أجهزة منزلية وأثاث يعين الأسرة على حياة كريمة." },
+  { icon: "ring", title: "دعم الزواج", body: "تجهيز العرائس والمقبلين على الزواج بالأساسيات." },
+  { icon: "tools", title: "إعمار المنازل", body: "ترميم البيوت وتركيب الأسقف وتوصيل المياه." },
+  { icon: "coins", title: "مساعدات ومشروعات", body: "مساعدات مالية ومشروعات صغيرة تضمن دخلاً مستداماً." },
+  { icon: "book", title: "أنشطة ثقافية", body: "مسابقات القرآن وأنشطة توعوية للأطفال والشباب." },
+] as const;
+
+/** Steps shown beside the volunteer form. */
+export const VOLUNTEER_STEPS = [
+  { title: "املأ الطلب", body: "دقيقتان فقط: بياناتك والمجال الذي تحب أن تشارك فيه." },
+  { title: "نراجع طلبك", body: "يراجع فريق المتطوعين الطلب ويتواصل معك على رقمك." },
+  { title: "انطلق معنا", body: "تنضم لفريق القافلة القادمة وتصنع أثراً حقيقياً." },
+];
 
 export const CARAVANS_INTRO = {
   title: "ما هي القوافل؟",
